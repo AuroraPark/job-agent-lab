@@ -1,0 +1,22 @@
+name: Verify README startup
+on: push
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python3.11 -m venv .venv
+          .venv/bin/pip install -r requirements.lock
+          docker build -t job-agent-scorer:phase3 sandbox
+          .venv/bin/python -m unittest discover -s tests -v
+          node --test tests/sse.test.mjs
+          bash run-phase3.sh > /tmp/app.log 2>&1 &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:19302/ > /dev/null || { cat /tmp/app.log; exit 1; }
+          .venv/bin/python demo_phase3.py
