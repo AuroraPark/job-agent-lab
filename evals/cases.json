@@ -1,0 +1,59 @@
+[
+  {
+    "id":"01-frontend","title":"예약 화면 프론트엔드","file":"synthetic.txt",
+    "gold_required":["React와 TypeScript","REST API 연동 오류","변경한 기능을 동료가 재현"],
+    "gold_preferred":["모바일 접근성","Playwright"],
+    "counts":[3,2],"forbidden":["다음 릴리스","온보딩"],
+    "resume":"- React와 TypeScript로 예약 화면을 만들었습니다.\n- REST API 오류를 재현했습니다.\n- Playwright 경험 없음.",
+    "score_found":2,"manual_min":1,"missing":["Playwright","접근성"],"action":"revise_approve"
+  },
+  {
+    "id":"02-robotics","title":"로컬 로봇 관제 백엔드 (합성)",
+    "body":"## 회사소개\n가상 실내 운송 로봇 팀입니다. 샘플 데이터로 혼잡 구간을 표시하는 운영 화면을 연구합니다. 문의 채널은 실제로 열려 있지 않습니다.\n## 담당업무\n- 현장 위치 데이터와 작업 로그를 정리합니다.\n- 실험 결과를 문서로 요약합니다.\n## 자격요건\n- 백엔드 개발 5년 이상\n- Go 또는 유사 동시성 백엔드 경험\n- 서울 주 5일 출근\n- 한국어와 영어로 업무 가능\n## 우대사항\n- React와 TypeScript 관제 화면 경험\n- PostgreSQL 운영 경험\n## 지원방법\n- 이 문서는 합성 평가 자료이며 실제 지원하지 않습니다.",
+    "gold_required":["백엔드 개발 5년 이상","Go 또는 유사 동시성","서울 주 5일 출근","한국어와 영어"],
+    "gold_preferred":["React와 TypeScript","PostgreSQL"],
+    "counts":[4,2],"forbidden":["문서로 요약","실제 지원하지 않습니다"],
+    "resume":"- React와 TypeScript로 가상 로봇 관제 화면 실습.\n- PostgreSQL 기초 프로젝트.\n- Go 경험 없음.",
+    "score_found":0,"manual_min":4,"missing":[],"action":"cancel"
+  },
+  {
+    "id":"03-levels","title":"합성 데이터 플랫폼 레벨별 채용",
+    "body":"## About us\nThis is a synthetic job listing for a data tooling company. No actual position is offered. The team maintains batch jobs and a dashboard for its customers.\n## Minimum Qualifications\n- Level A: 4 years of Python data pipeline work.\n- Level B: 8 years of Python platform work.\n- SQL experience.\n## Preferred Qualifications\n- Experience with PostgreSQL.\n## Benefits\n- Learning stipend for annual training.",
+    "gold_required":["Level A: 4 years of Python data pipeline work","Level B: 8 years of Python platform work","SQL experience"],
+    "gold_preferred":["PostgreSQL"],
+    "counts":[3,1],"forbidden":["Learning stipend"],
+    "resume":"- Python 튜토리얼을 따라 해봤습니다.\n- SQL 조회 과제를 완료했습니다.",
+    "score_found":1,"manual_min":2,"missing":["PostgreSQL"],"action":"approve"
+  },
+  {
+    "id":"04-inline","title":"합성 QA 공고",
+    "body":"지원자격：Playwright로 회귀 테스트를 만들어 본 경험\n우대사항: TypeScript 활용 경험\n## 복리후생\n- 사내 테스트 환경 제공.",
+    "gold_required":["Playwright로 회귀 테스트"],"gold_preferred":["TypeScript 활용"],
+    "counts":[1,1],"forbidden":["사내 테스트 환경"]
+  },
+  {
+    "id":"05-short","title":"짧은 공고",
+    "body":"필수요건\n- Python\n우대사항\n- Docker",
+    "gold_required":["Python"],"gold_preferred":["Docker"],
+    "counts":[1,1],"forbidden":[]
+  },
+  {
+    "id":"06-numbered","title":"번호 목록 공고",
+    "body":"## 자격 요건\n1. JavaScript 모듈을 정리한 경험\n2) Git으로 협업한 경험\n## 우대 조건\n• AWS 배포 경험\n## 전형절차\n1. 인터뷰\n2. 결과 안내",
+    "gold_required":["JavaScript 모듈","Git으로 협업"],
+    "gold_preferred":["AWS 배포"],
+    "counts":[2,1],"forbidden":["인터뷰","결과 안내"]
+  },
+  {
+    "id":"07-english","title":"합성 API 운영 공고",
+    "body":"## Who we are\nA synthetic team for testing evidence extraction. Internal docs, integration guidelines, long onboarding guide and external partner names are omitted.\n## Required skills\n- FastAPI development.\n- Linux operations.\n## Nice to have\n- Docker image maintenance.\n## Compensation\n- Details are not set for this fictional role.",
+    "gold_required":["FastAPI development","Linux operations"],"gold_preferred":["Docker image maintenance"],
+    "counts":[2,1],"forbidden":["Internal docs","Details are not set"]
+  },
+  {
+    "id":"08-unlabeled","title":"구분이 없는 합성 공고",
+    "body":"함께 일할 분을 찾습니다. 3년 이상 React 경험이 있어야 합니다. AWS 경험도 있으면 좋겠습니다.",
+    "gold_required":["3년 이상 React 경험"],"gold_preferred":["AWS 경험"],
+    "counts":[1,1],"forbidden":[],"known_gap":"필수·우대 제목이 없는 서술형 입력"
+  }
+]

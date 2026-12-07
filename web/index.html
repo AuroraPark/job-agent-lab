@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Agent Lab · 취업 에이전트</title><link rel="stylesheet" href="/web/app.css">
+<script type="module" src="/web/app.js"></script></head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="shellbar"><div class="wrap mast">
+  <a class="brand" href="/" aria-label="Job Agent Lab 홈"><span class="brandmark" aria-hidden="true">JL</span><span>JOB AGENT LAB</span></a>
+  <span id="connection" class="badge neutral" role="status">로컬 데모</span>
+</div></header>
+<main class="wrap" id="main">
+<header class="hero">
+  <div class="eyebrow"><span aria-hidden="true"></span> CAREER WORKBENCH / 04</div>
+  <h1>취업 에이전트 관제</h1>
+  <p>공고와 이력서의 근거를 비교하고, 내가 확인한 결과만 저장합니다.</p>
+</header>
+<section class="pipeline panel" aria-labelledby="pipeline-title">
+  <div class="section-line"><h2 id="pipeline-title">실행 단계</h2><span id="stage" class="badge neutral" role="status">시작 전</span></div>
+  <ol id="steps" aria-label="작업 흐름">
+    <li data-step="PLANNING"><span>01</span> 준비</li><li data-step="RESEARCHING"><span>02</span> 공고 수집</li>
+    <li data-step="ANALYZING"><span>03</span> 근거 분석</li><li data-step="INPUT_REQUIRED"><span>04</span> 승인</li>
+    <li data-step="COMPLETED"><span>05</span> 로컬 저장</li>
+  </ol>
+</section>
+<div id="notice" class="notice" role="status" hidden></div>
+<button type="button" id="reconnect" class="button secondary reconnect" hidden>실행 기록 다시 불러오기</button>
+<div class="grid">
+<section class="panel input" aria-labelledby="input-title">
+  <div class="section-line"><div><p class="label">INPUT / 01</p><h2 id="input-title">분석할 자료</h2></div><button id="sample" class="button secondary" type="button">합성 예시 불러오기</button></div>
+  <form id="run-form">
+    <label for="title">공고 제목 <small>선택</small></label><input id="title" maxlength="200" placeholder="예: 웹 프론트엔드 개발자">
+    <label for="posting">공고 본문 <small>링크 대신 붙여넣기 가능</small></label>
+    <textarea id="posting" maxlength="60000" rows="5" placeholder="자격요건과 우대사항을 포함해 붙여넣으세요."></textarea>
+    <label for="resume">이력서 텍스트</label><textarea id="resume" maxlength="20000" rows="5" required placeholder="개인정보를 뺀 실무·프로젝트 경험을 넣어 주세요."></textarea>
+    <p class="hint">로컬 분석만 실행해요. 이력서 원문은 실행 기록에 저장하지 않아요.</p>
+    <button id="start" class="button primary" type="submit">분석 시작 <span aria-hidden="true">→</span></button>
+  </form>
+</section>
+<div class="right">
+<section id="report-panel" class="panel result" aria-labelledby="result-title">
+  <div class="section-line"><div><p class="label">REVIEW / 02</p><h2 id="result-title">분석·승인</h2></div><span id="version" class="badge neutral" hidden></span></div>
+  <p id="empty" class="empty">분석이 끝나면 점수와 근거를 여기에 보여줘요. 승인 전엔 저장하지 않아요.</p>
+  <div id="report" hidden>
+    <h3 id="report-title"></h3>
+    <div class="metric"><div id="score"></div><div><strong>필수 요건 기술 근거</strong><p id="score-detail"></p></div></div>
+    <p id="reason" class="hint">합격 확률이 아니에요. 확인하기 어려운 조건은 따로 검토하세요.</p>
+    <div class="detail"><h4>공고 요건과 확인 결과</h4><ul class="evidence" id="evidence"></ul></div>
+    <div class="detail"><h4>예상 질문</h4><ul class="questions" id="questions"></ul></div>
+    <p id="destination" class="save-info"></p>
+  </div>
+  <div id="actions" class="actions" hidden>
+    <button id="approve" class="button primary" type="button">승인 후 로컬 저장</button>
+    <button id="revise" class="button secondary" type="button" aria-expanded="false" aria-controls="revise-form">수정 후 재분석</button>
+    <button id="cancel" class="button danger" type="button">중단</button>
+  </div>
+  <form id="revise-form" hidden>
+    <label for="focus">다시 볼 부분</label><select id="focus">
+      <option value="balanced">전체 다시 보기</option><option value="gaps">부족한 근거 우선</option><option value="interview">면접 질문 더 보기</option>
+    </select>
+    <label for="revised-resume">수정할 이력서 텍스트</label><textarea id="revised-resume" rows="4" maxlength="20000" required></textarea>
+    <p class="hint">수정 결과는 새 버전으로 표시되며 다시 승인해야 해요.</p><button class="button secondary" type="submit">재분석 요청</button>
+  </form>
+</section>
+<section class="panel log-panel" aria-labelledby="log-title">
+  <div class="section-line"><div><p class="label">EVENTS / 03</p><h2 id="log-title">실행 기록</h2></div><span class="badge neutral">AG-UI · SSE</span></div>
+  <p id="log-empty" class="empty">아직 실행 기록이 없어요.</p>
+  <ol id="events" class="events"></ol>
+</section>
+</div>
+</div>
+<footer>JOB AGENT LAB <span>실제 지원이나 외부 저장은 실행하지 않아요.</span></footer>
+</main>
+</body>
+</html>
